@@ -1,62 +1,55 @@
 # Project Radar Wrapped
 
-**A GitHub-powered project discovery experience with the visual energy of Spotify Wrapped.**
+**A GitHub-powered discovery experience with the energy, pacing and visual storytelling of a year-end Wrapped.**
 
-Project Radar turns GitHub's public repository ecosystem into a browsable, expressive discovery feed. Find interesting projects across gaming, PC utilities, Android, TV and media, creative software, experimental builds and developer tools. Search, sort, inspect project details, and keep a personal saved crate right in your browser.
+Project Radar turns public GitHub repositories into a playful, editorial discovery journey. Explore gaming, PC, Android, TV and media, creative software, experimental builds and more. Save the projects that catch your eye in a personal crate.
 
-## Highlights
+## Experience
 
-- **GitHub-powered discovery:** fetches public repositories from GitHub's repository search API.
-- **Curated lanes:** Gaming, PC, Android, TV & Media, Creative, Experimental and Developer tools.
-- **Fast local controls:** search, category filtering and sorting without repeatedly querying the API.
-- **Your saved crate:** bookmark projects locally using browser storage.
-- **Project detail view:** inspect descriptions, language, stars, forks, update dates and repository links.
-- **Responsible request cadence:** caches results for 30 minutes and applies a refresh cooldown to reduce unnecessary API calls.
-- **Responsive experience:** designed for mobile first, with a wider editorial layout on desktop.
-- **No Tailwind dependency:** styling is plain CSS, so the production build does not depend on Tailwind being installed or resolved by PostCSS.
+- **Wrapped-inspired story mode:** five full-screen, swipeable story chapters with keyboard and tap navigation.
+- **Floating category navigation:** quick access to discovery lanes on mobile and desktop.
+- **Expressive visual system:** grain texture, liquid-gradient 3D-style forms, bold kinetic typography, vivid story cards and layered color.
+- **Discovery dashboard:** live repository data, category filtering, search, sorting and project details.
+- **Collectible project cards:** save discoveries to a local crate.
+- **Discovery receipt:** a live snapshot of the current scan and saved finds.
+- **Responsive layout:** mobile-first navigation and layouts that adapt to desktop.
+- **Keyboard shortcut:** press Ctrl/⌘ + K to open search. Use left/right arrows in story mode and Escape to close overlays.
 
-## Tech stack
+## Data
 
-React 18 · Vite 6 · Lucide React · GitHub public REST API · CSS custom properties
+The app uses GitHub's public repository search API. Results are cached locally for 30 minutes. Saved projects stay in browser local storage on the current device. No account, backend database or environment variables are required. GitHub may rate-limit unauthenticated requests; the app displays a retry state if a request fails.
 
-## Run locally
+## Stack
+
+React 18 · Vite 6 · Lucide React · GitHub REST API · CSS
+
+## Local development
 
 Requires Node.js 20 or newer.
 
-```bash
+\`\`\`bash
 npm install
 npm run dev
-```
-
-Create a production build:
-
-```bash
 npm run build
 npm run preview
-```
+\`\`\`
 
-## Deploy on Vercel
+## Vercel
 
-Import this repository into Vercel. Choose the **Vite** framework preset.
+Import this repository and use the Vite preset.
 
 | Setting | Value |
 | --- | --- |
-| Build command | `npm run build` |
-| Output directory | `dist` |
-| Install command | `npm install` |
-| Root directory | `./` |
+| Framework | Vite |
+| Root directory | \`./\` |
+| Install command | \`npm install\` |
+| Build command | \`npm run build\` |
+| Output directory | \`dist\` |
+| Environment variables | None |
 
-No environment variables are required for public GitHub search.
+## Structure
 
-## Data and privacy
-
-Project Radar queries public GitHub repository metadata. Search results are cached in the browser for 30 minutes. Saved projects stay in the current browser through local storage. No account or backend database is required.
-
-GitHub may rate-limit unauthenticated public API requests. The app handles failed requests with an on-screen retry state; its cache and refresh cooldown help avoid unnecessary calls.
-
-## Project structure
-
-```
+\`\`\`
 .
 ├── index.html
 ├── package.json
@@ -65,8 +58,8 @@ GitHub may rate-limit unauthenticated public API requests. The app handles faile
 └── src
     ├── main.jsx
     └── style.css
-```
+\`\`\`
 
-## License
+## Note
 
-No license has been added yet. Add a license file if you intend to grant reuse permissions.
+Project Radar is an independent discovery project. It is not affiliated with Spotify or GitHub.
